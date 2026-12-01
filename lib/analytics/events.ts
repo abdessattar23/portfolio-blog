@@ -52,10 +52,71 @@ export function sanitizeProperties(input: AnalyticsProperties = {}): Record<stri
   return data;
 }
 
+type QueuedAnalyticsEvent = {
+  name: AnalyticsEventName;
+  data: Record<string, AnalyticsValue>;
+};
+
+const QUEUE_LIMIT = 50;
+const WATCH_INTERVAL_MS = 50;
+const WATCH_TIMEOUT_MS = 30_000;
+
+const queuedEvents: QueuedAnalyticsEvent[] = [];
+let watchId: number | undefined;
+
+/**
+ * Custom events can fire before the deferred tracker script assigns `window.umami`.
+ * Queue them and flush once, either from the script load handler or this watcher.
+ * The real tracker only installs when `window.umami` is still empty, so this queue
+ * must not stub that global.
+ */
 export function trackEvent(name: AnalyticsEventName, properties?: AnalyticsProperties): void {
   if (typeof window === 'undefined') return;
   if (!isProductionHost(window.location.hostname) || isPrivatePath(window.location.pathname)) return;
-  window.umami?.track(name, sanitizeProperties(properties));
+  const data = sanitizeProperties(properties);
+  if (window.umami && queuedEvents.length > 0) flushQueuedEvents();
+  if (window.umami) {
+    window.umami.track(name, data);
+    return;
+  }
+  if (queuedEvents.length < QUEUE_LIMIT) queuedEvents.push({name, data});
+  ensureWatch();
+}
+
+/** Send every queued event once. A second call is a no-op once the queue is empty. */
+export function flushQueuedEvents(): void {
+  if (typeof window === 'undefined') return;
+  const tracker = window.umami;
+  if (!tracker) return;
+  const batch = queuedEvents.splice(0, queuedEvents.length);
+  stopWatch();
+  for (const event of batch) tracker.track(event.name, event.data);
+}
+
+export function resetAnalyticsQueue(): void {
+  queuedEvents.length = 0;
+  stopWatch();
+}
+
+function ensureWatch(): void {
+  if (watchId !== undefined || typeof window === 'undefined') return;
+  const started = Date.now();
+  watchId = window.setInterval(() => {
+    if (window.umami) {
+      flushQueuedEvents();
+      return;
+    }
+    if (Date.now() - started >= WATCH_TIMEOUT_MS) stopWatch();
+  }, WATCH_INTERVAL_MS);
+}
+
+function stopWatch(): void {
+  if (watchId === undefined || typeof window === 'undefined') {
+    watchId = undefined;
+    return;
+  }
+  window.clearInterval(watchId);
+  watchId = undefined;
 }
 
 export function classifyClick(input: {

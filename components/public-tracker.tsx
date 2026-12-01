@@ -2,28 +2,20 @@
 
 import {useEffect} from 'react';
 import {usePathname} from 'next/navigation';
-import {classifyClick, trackEvent} from '../lib/analytics/events';
+import {classifyClick, flushQueuedEvents, trackEvent} from '../lib/analytics/events';
 import {installHistoryGuard} from '../lib/analytics/document-boundary';
-import {isPrivatePath, isProductionHost, UMAMI_COLLECTOR_HOST, UMAMI_WEBSITE_ID} from '../lib/analytics/privacy';
+import {isPrivatePath, isProductionHost, prepareUmamiPayload, UMAMI_COLLECTOR_HOST, UMAMI_TRACKER_DATA, UMAMI_WEBSITE_ID} from '../lib/analytics/privacy';
 
 export function PublicTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
     if (!isProductionHost(window.location.hostname) || isPrivatePath(pathname)) return;
-    window.umamiBeforeSend = (_type, payload) => {
-      const url = typeof payload['url'] === 'string' ? payload['url'] : window.location.pathname;
-      if (isPrivatePath(url)) return false;
-      return payload;
-    };
+    window.umamiBeforeSend = (_type, payload) => prepareUmamiPayload(payload, window.location.pathname);
     mountScript('umami-script', `${UMAMI_COLLECTOR_HOST}/script.js`, {
       'website-id': UMAMI_WEBSITE_ID,
-      domains: 'abdessattar.dev',
-      'do-not-track': 'true',
-      'exclude-search': 'true',
-      performance: 'true',
-      'before-send': 'umamiBeforeSend',
-    });
+      ...UMAMI_TRACKER_DATA,
+    }, flushQueuedEvents);
     mountScript('umami-recorder', `${UMAMI_COLLECTOR_HOST}/recorder.js`, {
       'website-id': UMAMI_WEBSITE_ID,
     }, installHistoryGuard);
