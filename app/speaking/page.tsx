@@ -50,9 +50,6 @@ export default async function Speaking() {
   const upcomingTalks = allTalks.filter((talk) => talk.status === 'Upcoming');
   const deliveredTalks = allTalks.filter((talk) => talk.status === 'Delivered');
   const proposalTalks = allTalks.filter((talk) => talk.status === 'Proposal');
-  const featured = deliveredTalks.find((talk) => talk.slug === 'future-of-open-source') ?? deliveredTalks[0];
-  const otherDelivered = featured ? deliveredTalks.filter((talk) => talk.slug !== featured.slug) : deliveredTalks;
-  const featuredSummary = featured ? readableSummary(featured.summary) : null;
 
   return (
     <>
@@ -70,8 +67,10 @@ export default async function Speaking() {
         <a className="button" href="#invite">Invite me to a talk</a>
       </section>
 
-      {featured ? (
-        <article className="talk-feature">
+      {deliveredTalks.map((featured) => {
+        const featuredSummary = readableSummary(featured.summary);
+        return (
+        <article className="talk-feature" key={featured.slug}>
           <p className="eyebrow">Delivered</p>
           <h2>{featured.title}</h2>
           <p className="talk-feature-event">{featured.event}</p>
@@ -83,7 +82,8 @@ export default async function Speaking() {
           ) : null}
           <a className="text-link" href={SITE.linkedin} rel="me">Connect on LinkedIn ↗</a>
         </article>
-      ) : null}
+        );
+      })}
 
       {upcomingTalks.length > 0 ? (
         <section className="talk-schedule" aria-labelledby="upcoming-heading">
@@ -98,25 +98,6 @@ export default async function Speaking() {
                   <TalkFacts talk={talk} />
                   {summary ? <p>{summary}</p> : null}
                   {talk.detail ? <p className="muted">{talk.detail}</p> : null}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ) : null}
-
-      {otherDelivered.length > 0 ? (
-        <section className="talk-schedule" aria-labelledby="delivered-heading">
-          <h2 id="delivered-heading">Also delivered</h2>
-          <ul>
-            {otherDelivered.map((talk) => {
-              const summary = readableSummary(talk.summary);
-              return (
-                <li key={talk.slug}>
-                  <p className="eyebrow">{talk.status}</p>
-                  <h3>{talk.title}</h3>
-                  <TalkFacts talk={talk} />
-                  {summary ? <p>{summary}</p> : null}
                 </li>
               );
             })}
