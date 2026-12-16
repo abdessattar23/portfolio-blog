@@ -1,6 +1,7 @@
 ---
 slug: future-of-open-source
 status: Delivered
+date: '2026-11-05'
 event: Devoxx Morocco 2026
 location: Casablanca, Morocco
 title: The Future of Open Source Has New Faces

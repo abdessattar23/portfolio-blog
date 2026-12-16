@@ -5,6 +5,11 @@ import {useCallback, useEffect, useState} from 'react';
 const FIELD_META: Record<string, {label: string; hint?: string; multiline?: boolean; rows?: number}> = {
   title: {label: 'Title', hint: 'Headline shown on the casebook or speaking index'},
   shortTitle: {label: 'Short title', hint: 'Compact title used in navigation and sidebars'},
+  repository: {label: 'GitHub repository (optional)', hint: 'owner/name; legacy records default to OpenTelemetry Java'},
+  date: {label: 'Date (optional)', hint: 'YYYY-MM-DD, only if confirmed'},
+  recordingUrl: {label: 'Recording URL (optional)'},
+  slidesUrl: {label: 'Slides URL (optional)'},
+  eventUrl: {label: 'Event URL (optional)'},
   number: {label: 'Pull Request / Issue #', hint: 'Numeric identifier (e.g. 6412)'},
   topic: {label: 'Subsystem / Topic', hint: 'e.g. Memory & Allocation, Exporter Batching'},
   summary: {label: 'Executive summary', hint: 'Concise 1–2 sentence overview', multiline: true, rows: 3},
@@ -45,6 +50,9 @@ function buildPayload(slug: string, values: Record<string, string>): string {
   }
   if (typeof names === 'string') payload['alternateNames'] = names.split('\n').map((item) => item.trim()).filter(Boolean);
   if (typeof topics === 'string') payload['knowsAbout'] = topics.split('\n').map((item) => item.trim()).filter(Boolean);
+  for (const key of ['repository', 'date', 'recordingUrl', 'slidesUrl', 'eventUrl', 'noteSlug', 'detail']) {
+    if (typeof payload[key] === 'string' && !String(payload[key]).trim()) delete payload[key];
+  }
   return JSON.stringify(payload);
 }
 

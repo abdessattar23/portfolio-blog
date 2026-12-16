@@ -4,7 +4,7 @@ import {RecordEditor} from '../../record-editor';
 
 export const dynamic = 'force-dynamic';
 
-const FIELDS = ['title', 'status', 'event', 'location', 'summary', 'detail'];
+const FIELDS = ['title', 'status', 'event', 'location', 'date', 'summary', 'detail', 'recordingUrl', 'slidesUrl', 'eventUrl'];
 
 export default async function TalkDraftPage({params}: {params: Promise<{id: string}>}) {
   const {id} = await params;

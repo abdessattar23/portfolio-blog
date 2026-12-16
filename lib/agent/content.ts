@@ -278,7 +278,11 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
     for (const talk of corpus.talks) {
       const place = talk.location === 'TBD' ? '' : `, ${talk.location}`;
       lines.push(`## ${talk.title}`, '', `${talk.status} — ${talk.event}${place}`, '', talk.summary);
+      if (talk.date) lines.push('', `Date: ${talk.date}`);
       if (talk.detail) lines.push('', talk.detail);
+      if (talk.recordingUrl) lines.push('', `Recording: ${talk.recordingUrl}`);
+      if (talk.slidesUrl) lines.push('', `Slides: ${talk.slidesUrl}`);
+      if (talk.eventUrl) lines.push('', `Event: ${talk.eventUrl}`);
       if (talk.status === 'Proposal') lines.push('', 'This is a proposal, not an accepted appearance.');
       if (talk.status === 'Upcoming') lines.push('', 'This talk is scheduled and has not been delivered yet.');
       lines.push('');

@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {buildPageMetadata, buildSpeakingEventJsonLd, serializeJsonLd} from '../../lib/seo';
 import {liveSiteSettings, liveTalks} from '../../lib/studio/published';
-import {SITE} from '../../lib/site';
+import {SITE, formatUtcDate} from '../../lib/site';
 import type {Talk} from '../../lib/content/schema';
 
 export const dynamic = 'force-dynamic';
@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await liveSiteSettings();
   return buildPageMetadata({
     title: 'Speaking',
-    description: `Conference talks by ${site.fullName} (${site.handle}) on open source and observability engineering, including Devoxx Morocco 2026.`,
+    description: `Conference talks by ${site.fullName} (${site.handle}) on open source and observability engineering, including Devoxx Morocco, JCONF Peru and DevFest Kenitra.`,
     path: '/speaking',
     includeIdentityKeywords: true,
     keywords: ['Devoxx Morocco 2026', 'The Future of Open Source Has New Faces', 'Conference Speaker'],
@@ -35,6 +35,7 @@ function TalkFacts({talk}: {talk: Talk}) {
         <dt>Status</dt>
         <dd>{talk.status}</dd>
       </div>
+      {talk.date && <div><dt>Date</dt><dd><time dateTime={talk.date}>{formatUtcDate(talk.date)}</time></dd></div>}
       {talk.location && talk.location !== 'TBD' ? (
         <div>
           <dt>{talk.location.toLowerCase() === 'webinar' || talk.location.toLowerCase() === 'online' ? 'Format' : 'Place'}</dt>
@@ -45,10 +46,19 @@ function TalkFacts({talk}: {talk: Talk}) {
   );
 }
 
+function TalkResources({talk}: {talk: Talk}) {
+  if (!talk.recordingUrl && !talk.slidesUrl && !talk.eventUrl) return null;
+  return <div className="inline-links talk-resources">
+    {talk.recordingUrl && <a className="text-link" href={talk.recordingUrl}>Watch recording ↗</a>}
+    {talk.slidesUrl && <a className="text-link" href={talk.slidesUrl}>Slides ↗</a>}
+    {talk.eventUrl && <a className="text-link" href={talk.eventUrl}>Event page ↗</a>}
+  </div>;
+}
+
 export default async function Speaking() {
   const allTalks = await liveTalks();
-  const upcomingTalks = allTalks.filter((talk) => talk.status === 'Upcoming');
-  const deliveredTalks = allTalks.filter((talk) => talk.status === 'Delivered');
+  const upcomingTalks = allTalks.filter((talk) => talk.status === 'Upcoming').sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'));
+  const deliveredTalks = allTalks.filter((talk) => talk.status === 'Delivered').sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
   const proposalTalks = allTalks.filter((talk) => talk.status === 'Proposal');
 
   return (
@@ -80,7 +90,7 @@ export default async function Speaking() {
           {featured.slug === "future-of-open-source" ? (
             <p>Start with the work behind the talk: <a href="/blog/pooled-hashmap">a collection iteration bug</a>, <a href="/blog/how-http-client-creates-too-many-threads">a bounded HTTP sender</a>, <a href="/work/jaeger-interval">a configuration key mismatch</a>, and <a href="/work/configuration-errors">safer configuration errors</a>.</p>
           ) : null}
-          <a className="text-link" href={SITE.linkedin} rel="me">Connect on LinkedIn ↗</a>
+          <TalkResources talk={featured} />
         </article>
         );
       })}
@@ -98,6 +108,7 @@ export default async function Speaking() {
                   <TalkFacts talk={talk} />
                   {summary ? <p>{summary}</p> : null}
                   {talk.detail ? <p className="muted">{talk.detail}</p> : null}
+                  <TalkResources talk={talk} />
                 </li>
               );
             })}
@@ -126,7 +137,7 @@ export default async function Speaking() {
         <p className="muted">
           Tell me the event, the city or that it is online, the date, who is in the room, and how long you want.
         </p>
-        <a className="button" href="mailto:elyagoubiabdessetarmoh@gmail.com">Email me</a>
+        <a className="button" href="mailto:elyagoubiabdessattarmoh@gmail.com">Email me</a>
       </section>
     </>
   );

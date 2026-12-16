@@ -65,6 +65,10 @@ export type Talk = {
   title: string;
   summary: string;
   detail?: string;
+  date?: string;
+  recordingUrl?: string;
+  slidesUrl?: string;
+  eventUrl?: string;
 };
 
 export type SiteOrganization = {
@@ -288,6 +292,14 @@ export function parseTalk(raw: string, file: string): Talk {
   const status = readString(data, 'status', file);
   if (status !== 'Upcoming' && status !== 'Delivered' && status !== 'Proposal') fail(file, 'status must be Upcoming, Delivered, or Proposal');
   const detail = readOptionalString(data, 'detail', file);
+  const date = data.date === undefined ? undefined : readDate(data, 'date', file);
+  const resources = Object.fromEntries(['recordingUrl', 'slidesUrl', 'eventUrl'].flatMap((key) => {
+    const value = readOptionalString(data, key, file);
+    if (!value) return [];
+    try { if (new URL(value).protocol !== 'https:') fail(file, `${key} must use HTTPS`); }
+    catch { fail(file, `${key} must be a valid HTTPS URL`); }
+    return [[key, value]];
+  }));
   return {
     slug: readString(data, 'slug', file),
     status,
@@ -296,6 +308,8 @@ export function parseTalk(raw: string, file: string): Talk {
     title: readString(data, 'title', file),
     summary: readString(data, 'summary', file),
     ...(detail !== undefined ? {detail} : {}),
+    ...(date ? {date} : {}),
+    ...resources,
   };
 }
 

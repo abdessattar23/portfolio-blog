@@ -262,7 +262,7 @@ export function buildSpeakingEventJsonLd() {
     inLanguage: 'en',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    startDate: '2026',
+    startDate: devoxxTalk.date ?? '2026',
     location: {
       '@type': 'Place',
       name: devoxxTalk.event,
