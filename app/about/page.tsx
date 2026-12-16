@@ -3,6 +3,8 @@ import {buildPageMetadata, buildProfilePageJsonLd, serializeJsonLd} from '../../
 import {SITE} from '../../lib/site';
 import {liveSiteSettings} from '../../lib/studio/published';
 
+const email = 'elyagoubiabdessattarmoh@gmail.com';
+
 export async function generateMetadata(): Promise<Metadata> {
   const site = await liveSiteSettings();
   return buildPageMetadata({
@@ -17,63 +19,88 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function About() {
   const site = await liveSiteSettings();
+
   return (
-    <>
+    <div className="about-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{__html: serializeJsonLd(buildProfilePageJsonLd('/about', site))}}
       />
-      <section className="page-intro">
-        <div className="eyebrow">ABOUT / {SITE.fullName.toUpperCase()}</div>
-        <h1>
-          How it works.<br />
-          <em>Not what it does.</em>
-        </h1>
-        <p>{site.bio}</p>
-      </section>
-      <div className="article-layout">
-        <aside>
-          <div className="eyebrow">FIND ME</div>
-          <a href={SITE.github} rel="me">GitHub (@{SITE.handle}) ↗</a>
-          <a href="mailto:elyagoubiabdessattarmoh@gmail.com">Email ↗</a>
-          <a href={SITE.linkedin} rel="me">LinkedIn ↗</a>
-          <a href={SITE.llms}>llms.txt ↗</a>
-        </aside>
-        <article className="prose">
-          <h2>Working in the details</h2>
-          <p>
-            My upstream work spans OpenTelemetry Java, Jackson Databind and Jakarta REST. I investigate failures, reproduce them with focused tests, and work with maintainers on fixes. My interests include Java internals, observability, software security and AI.
-          </p>
-          <p>
-            This site keeps the explanations close to their evidence: the code, the tests, and the review discussion.
-          </p>
-          <a className="text-link" href="/work">Explore the casebook ↗</a>
-          <h2>Security research</h2>
-          <p>I reported two vulnerabilities in Jackson Databind through responsible disclosure. The public advisories and CVE records document the findings.</p>
-          <a className="text-link" href="/security">View security research ↗</a>
-          <h2>Speaking</h2>
-          <p>I have spoken at Devoxx Morocco, JCONF Peru, YouCode Nador and DevFest Kenitra about open source, Java internals and engineering in the AI era. Organizers can <a href="/speaking#invite">invite me to a talk</a>.</p>
-          <a className="text-link" href="/speaking">View speaking ↗</a>
-          <h2>Community</h2>
-          <p>I am developing AdoptOpenSource and helping establish Grafana &amp; Friends in Rabat. The goal is to create practical opportunities for developers to learn, contribute and meet other engineers.</p>
-          <a className="text-link" href="/community">Explore community initiatives ↗</a>
-          <h2>Get in touch</h2>
-          <p>
-            For technical conversations or speaking inquiries, email me at <a href="mailto:elyagoubiabdessattarmoh@gmail.com">elyagoubiabdessattarmoh@gmail.com</a>. For discussions about a specific contribution, its GitHub pull request provides the context.
-          </p>
-          <h2>About this site</h2>
-          <p>A technical note on the public pages, private Studio, and analytics boundary is in preparation.</p>
-          <h2>Name &amp; citation</h2>
-          <p className="muted">
-            Full name: <strong>{SITE.fullName}</strong>. Depending on French or English transliteration from Arabic, my name also appears in conference programs and commit records as{' '}
-            <span lang="fr">Mohammed Abdessattar Elyagoubi</span>,{' '}
-            <span lang="fr">Mohamed Elyagoubi</span>,{' '}
-            <span lang="fr">Mohammed El Yagoubi</span>, or{' '}
-            <span lang="fr">Mohamed Abdessattar El Yagoubi</span>, and across GitHub as{' '}
-            <code>{SITE.handle}</code>.
-          </p>
+      <header className="about-intro">
+        <p className="eyebrow">About / {site.location}</p>
+        <h1>{site.fullName}<span>.</span></h1>
+        <p className="about-role">Software engineer, open-source contributor and technical speaker.</p>
+        <p className="about-lead">
+          I work at {site.employer} in Rabat. Outside my day-to-day engineering work, I investigate how software works, why it fails, and how to fix it upstream.
+        </p>
+        <div className="about-actions">
+          <a className="button" href={`mailto:${email}`}>Get in touch</a>
+          <a className="text-link" href="/speaking#invite">Invite me to speak ↗</a>
+        </div>
+      </header>
+
+      <div className="about-layout">
+        <article className="about-story">
+          <section aria-labelledby="engineering-heading">
+            <h2 id="engineering-heading">Engineering</h2>
+            <p>I build and maintain software in the Java and Spring ecosystem, with a particular interest in distributed systems, observability and software reliability.</p>
+            <p>My approach is to understand a system before trying to improve it. That means reading source code, reproducing problems, testing assumptions and following the evidence.</p>
+          </section>
+
+          <section aria-labelledby="upstream-heading">
+            <h2 id="upstream-heading">Open source and security</h2>
+            <p>I contribute to OpenTelemetry Java, Jackson Databind and Jakarta REST. My work includes fixes for resource management, metric collection, configuration handling and API correctness.</p>
+            <p>Through responsible disclosure, I reported two vulnerabilities in Jackson Databind: <a href="/security">CVE-2026-142548 and CVE-2026-150521</a>. I also contributed to the upstream fix for the latter.</p>
+            <div className="inline-links">
+              <a href="/work">Explore the casebook ↗</a>
+              <a href="/security">Security research ↗</a>
+            </div>
+          </section>
+
+          <section aria-labelledby="talks-heading">
+            <h2 id="talks-heading">Speaking</h2>
+            <p>I share what I learn through technical talks and live demonstrations. I have spoken at Devoxx Morocco, JCONF Peru, YouCode Nador and DevFest Kenitra, covering open source, debugging Java dependencies and engineering in the AI era.</p>
+            <a className="text-link" href="/speaking">Talks and recordings ↗</a>
+          </section>
+
+          <section aria-labelledby="community-heading">
+            <h2 id="community-heading">Community</h2>
+            <p>I am developing AdoptOpenSource and helping establish Grafana &amp; Friends in Rabat. I want to make it easier for developers in Morocco to participate in open source and learn from each other.</p>
+            <a className="text-link" href="/community">Community initiatives ↗</a>
+          </section>
+
+          <section aria-labelledby="writing-heading">
+            <h2 id="writing-heading">Writing</h2>
+            <p>This site is my public engineering notebook. I write about Java, the JVM, observability, software security and AI, keeping the explanations close to the source code, tests and review discussions.</p>
+            <a className="text-link" href="/blog">Read the technical notes ↗</a>
+          </section>
         </article>
+
+        <aside className="about-sidebar" aria-label="Profile and contact information">
+          <section>
+            <h2 className="eyebrow">At a glance</h2>
+            <dl>
+              <div><dt>Role</dt><dd>Software engineer</dd></div>
+              <div><dt>Employer</dt><dd>{site.employer}</dd></div>
+              <div><dt>Based in</dt><dd>{site.location}</dd></div>
+              <div><dt>Focus</dt><dd>Java, observability, security, open source</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h2 className="eyebrow">Find me</h2>
+            <nav aria-label="External profiles">
+              <a href={site.github} rel="me">GitHub <span>@{site.handle} ↗</span></a>
+              <a href={site.linkedin} rel="me">LinkedIn <span>↗</span></a>
+              <a href={`mailto:${email}`}>Email <span>↗</span></a>
+            </nav>
+          </section>
+          <section className="about-citation">
+            <h2 className="eyebrow">Name and citation</h2>
+            <p>Full name: {site.fullName}. My name also appears as Mohammed Abdessattar Elyagoubi or Mohamed Elyagoubi. On GitHub, I use <code>{site.handle}</code>.</p>
+            <a className="text-link" href={SITE.llms}>Machine-readable profile ↗</a>
+          </section>
+        </aside>
       </div>
-    </>
+    </div>
   );
 }
