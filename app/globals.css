@@ -841,3 +841,12 @@ a.button:hover,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.profile-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; border-block: 1px solid var(--line-strong); padding-block: 1.5rem; }
+.profile-highlights a { display: flex; flex-direction: column; gap: .3rem; text-decoration: none; }
+.profile-highlights strong { font-size: clamp(1.7rem, 4vw, 2.6rem); font-variant-numeric: tabular-nums; line-height: 1; }
+.profile-highlights span, .contribution-repo { font-size: .8rem; color: var(--muted); }
+.contribution-repo { display: block; margin-top: .25rem; overflow-wrap: anywhere; }
+.talk-resources { flex-wrap: wrap; gap: 1rem; }
+@media (min-width: 801px) { .main-nav { gap: .85rem; } }
+@media (max-width: 480px) { .profile-highlights { gap: .7rem; } .profile-highlights span { font-size: .74rem; } }

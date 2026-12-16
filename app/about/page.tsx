@@ -29,31 +29,37 @@ export default async function About() {
           How it works.<br />
           <em>Not what it does.</em>
         </h1>
-        <p>I’m a Java backend engineer at {SITE.employer}, based in Rabat. The rest of the time goes into observability, the JVM, open source, and AI.</p>
+        <p>{site.bio}</p>
       </section>
       <div className="article-layout">
         <aside>
           <div className="eyebrow">FIND ME</div>
           <a href={SITE.github} rel="me">GitHub (@{SITE.handle}) ↗</a>
-          <a href="mailto:elyagoubiabdessetarmoh@gmail.com">Email ↗</a>
+          <a href="mailto:elyagoubiabdessattarmoh@gmail.com">Email ↗</a>
           <a href={SITE.linkedin} rel="me">LinkedIn ↗</a>
           <a href={SITE.llms}>llms.txt ↗</a>
         </aside>
         <article className="prose">
           <h2>Working in the details</h2>
           <p>
-            I contribute to the OpenTelemetry Java SDK because that is where the mechanism is public: collection behavior, executor limits, sampler configuration, and configuration errors. Same habit each time. Read how it works, then read the tests.
+            My upstream work spans OpenTelemetry Java, Jackson Databind and Jakarta REST. I investigate failures, reproduce them with focused tests, and work with maintainers on fixes. My interests include Java internals, observability, software security and AI.
           </p>
           <p>
             This site keeps the explanations close to their evidence: the code, the tests, and the review discussion.
           </p>
           <a className="text-link" href="/work">Explore the casebook ↗</a>
+          <h2>Security research</h2>
+          <p>I reported two vulnerabilities in Jackson Databind through responsible disclosure. The public advisories and CVE records document the findings.</p>
+          <a className="text-link" href="/security">View security research ↗</a>
           <h2>Speaking</h2>
-          <p>I spoke at Devoxx Morocco 2026 about the next generation entering open source. Organizers can <a href="/speaking#invite">invite me to a talk</a>.</p>
+          <p>I have spoken at Devoxx Morocco, JCONF Peru, YouCode Nador and DevFest Kenitra about open source, Java internals and engineering in the AI era. Organizers can <a href="/speaking#invite">invite me to a talk</a>.</p>
           <a className="text-link" href="/speaking">View speaking ↗</a>
+          <h2>Community</h2>
+          <p>I am developing AdoptOpenSource and helping establish Grafana &amp; Friends in Rabat. The goal is to create practical opportunities for developers to learn, contribute and meet other engineers.</p>
+          <a className="text-link" href="/community">Explore community initiatives ↗</a>
           <h2>Get in touch</h2>
           <p>
-            For technical conversations or speaking inquiries, email me at <a href="mailto:elyagoubiabdessetarmoh@gmail.com">elyagoubiabdessetarmoh@gmail.com</a>. For discussions about a specific contribution, its GitHub pull request provides the context.
+            For technical conversations or speaking inquiries, email me at <a href="mailto:elyagoubiabdessattarmoh@gmail.com">elyagoubiabdessattarmoh@gmail.com</a>. For discussions about a specific contribution, its GitHub pull request provides the context.
           </p>
           <h2>About this site</h2>
           <p>A technical note on the public pages, private Studio, and analytics boundary is in preparation.</p>
