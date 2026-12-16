@@ -315,7 +315,7 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
       '',
       '## Community',
       '',
-      'I am developing AdoptOpenSource and helping establish Grafana & Friends in Rabat.',
+      'I am developing AdoptOpenSource and helping establish Grafana & Friends Morocco.',
       '',
       `Community: ${absolute(corpus.site, '/community')}`,
       '',
