@@ -43,7 +43,7 @@ export const AGENT_TOOLS: readonly ToolSpec[] = [
   {
     name: 'search_site',
     title: 'Search the site',
-    description: 'Search published notes, OpenTelemetry Java case studies, and talks.',
+    description: 'Search published notes, upstream case studies, talks, security research and community initiatives.',
     inputSchema: querySchema,
   },
   {
@@ -61,13 +61,13 @@ export const AGENT_TOOLS: readonly ToolSpec[] = [
   {
     name: 'read_work',
     title: 'Read a case study',
-    description: 'Return the markdown for one merged OpenTelemetry Java contribution.',
+    description: 'Return the markdown for one merged upstream contribution.',
     inputSchema: slugSchema,
   },
   {
     name: 'list_work',
     title: 'List case studies',
-    description: 'List merged OpenTelemetry Java contributions in the casebook.',
+    description: 'List merged upstream contributions in the casebook.',
     inputSchema: emptySchema,
   },
   {

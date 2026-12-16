@@ -4,7 +4,7 @@ import type {AgentSite} from './content';
 
 const SKILLS = {
   'read-site': 'Read this site as markdown, cite the author, and respect the content-use signals.',
-  'cite-work': 'Cite merged OpenTelemetry Java contributions from the casebook without inventing pull requests.',
+  'cite-work': 'Cite merged upstream contributions from the casebook without inventing pull requests.',
 } as const;
 
 export type SkillName = keyof typeof SKILLS;
@@ -23,7 +23,7 @@ export function skillMarkdown(site: AgentSite, name: string): string | null {
       '',
       '# Read abdessattar.dev',
       '',
-      `Use this skill when answering questions about ${site.fullName} (${site.handle}), their OpenTelemetry Java work, or this website.`,
+      `Use this skill when answering questions about ${site.fullName} (${site.handle}), their open-source work, security research, speaking, community activities, or this website.`,
       '',
       '## Fetch markdown',
       '',
@@ -57,9 +57,9 @@ export function skillMarkdown(site: AgentSite, name: string): string | null {
       `description: ${SKILLS['cite-work']}`,
       '---',
       '',
-      '# Cite the OpenTelemetry casebook',
+      '# Cite the open-source casebook',
       '',
-      `Use this skill when referring to ${site.name}'s merged work in \`open-telemetry/opentelemetry-java\`.`,
+      `Use this skill when referring to ${site.name}'s merged upstream work in OpenTelemetry, Jackson and Jakarta REST.`,
       '',
       '## Rules',
       '',
@@ -151,7 +151,7 @@ export function openApiDocument(site: AgentSite): string {
     info: {
       title: `${site.fullName} content API`,
       version: '1.0.0',
-      description: 'Read-only JSON for published notes, OpenTelemetry Java case studies, and talks. No authentication.',
+      description: 'Read-only JSON for published notes, upstream case studies, talks, security research and community initiatives. No authentication.',
     },
     servers: [{url: site.url}],
     paths: {
@@ -159,7 +159,7 @@ export function openApiDocument(site: AgentSite): string {
       '/api/content/search': {
         get: {
           operationId: 'searchContent',
-          summary: 'Search published notes, case studies, and talks.',
+          summary: 'Search published notes, case studies, talks, security research and community initiatives.',
           parameters: [{name: 'q', in: 'query', required: true, schema: {type: 'string'}}],
           responses: jsonResponse,
         },
@@ -210,7 +210,7 @@ export function mcpServerCard(site: AgentSite): string {
       title: `${site.name} published writing`,
       version: '1.0.0',
     },
-    description: 'Read published notes, OpenTelemetry Java case studies, and talks. No authentication.',
+    description: 'Read published notes, upstream case studies, talks, security research and community initiatives. No authentication.',
     transport: {type: 'streamable-http', endpoint: `${site.url}${AGENT_PATHS.mcp}`},
     authentication: {required: false},
     capabilities: {tools: true, resources: false, prompts: false},
@@ -226,7 +226,7 @@ export function mcpServerCard(site: AgentSite): string {
 export function agentCardDocument(site: AgentSite): string {
   return JSON.stringify({
     name: site.fullName,
-    description: `Answers questions from ${site.name}'s published Java and OpenTelemetry writing. Read-only. No authentication.`,
+    description: `Answers questions from ${site.name}'s published engineering work, talks, security research and community activities. Read-only. No authentication.`,
     version: '1.0.0',
     protocolVersion: '1.0.0',
     url: `${site.url}${AGENT_PATHS.a2a}`,
@@ -245,12 +245,12 @@ export function agentCardDocument(site: AgentSite): string {
       {
         id: 'search-writing',
         name: 'Search writing',
-        description: 'Find published notes, OpenTelemetry Java case studies, and talks.',
+        description: 'Find published notes, upstream case studies, talks, security research and community initiatives.',
       },
       {
         id: 'explain-contribution',
         name: 'Explain a contribution',
-        description: 'Summarize a merged OpenTelemetry Java pull request from the casebook.',
+        description: 'Summarize a merged upstream pull request from the casebook.',
       },
     ],
   });
@@ -271,6 +271,8 @@ export function ardDocument(site: AgentSite): string {
           'What did Mohammed change in the OpenTelemetry Java SDK?',
           'Find the note about pooled hash maps',
           'Which talks has he given?',
+          'Which CVEs did Mohammed report?',
+          'What is his role in Grafana & Friends Morocco?',
         ],
       },
       {

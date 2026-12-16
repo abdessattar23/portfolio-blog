@@ -211,7 +211,7 @@ export function buildContributionJsonLd(contribution: Contribution) {
         '@id': `${caseUrl}#article`,
         url: caseUrl,
         mainEntityOfPage: caseUrl,
-        headline: `${contribution.title} (OpenTelemetry Java PR #${contribution.number})`,
+        headline: `${contribution.title} (${repositoryName(contribution)} PR #${contribution.number})`,
         name: contribution.title,
         description: contribution.summary,
         inLanguage: 'en',
@@ -220,8 +220,7 @@ export function buildContributionJsonLd(contribution: Contribution) {
         isPartOf: {'@id': ENTITY_IDS.website},
         keywords: [
           ...topics,
-          'OpenTelemetry',
-          'OpenTelemetry Java',
+          repositoryName(contribution),
           `PR #${contribution.number}`,
           SITE.fullName,
           SITE.handle,

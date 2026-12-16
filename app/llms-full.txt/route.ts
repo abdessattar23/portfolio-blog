@@ -1,12 +1,14 @@
-import {prUrl} from '../../lib/contributions';
+import {prUrl, repositoryName} from '../../lib/contributions';
 import {SITE} from '../../lib/site';
-import {livePublishedPosts, liveTalks, liveWorkCases} from '../../lib/studio/published';
+import {communityMarkdown, securityMarkdown, talkResourcesMarkdown} from '../../lib/profile-markdown';
+import {livePublishedPosts, liveTalks, liveWorkCases, liveSiteSettings} from '../../lib/studio/published';
 
 export async function GET() {
-  const [publishedPosts, contributions, talks] = await Promise.all([
+  const [publishedPosts, contributions, talks, site] = await Promise.all([
     livePublishedPosts(),
     liveWorkCases(),
     liveTalks(),
+    liveSiteSettings(),
   ]);
 
   const contributionSections = contributions
@@ -14,7 +16,8 @@ export async function GET() {
       const lines = [
         `### PR #${c.number}: ${c.title} (\`${c.slug}\`)`,
         '',
-        `- **Casebook URL**: ${SITE.url}/work/${c.slug}`,
+        `- **Casebook URL**: ${site.url}/work/${c.slug}`,
+        `- **Repository**: ${repositoryName(c)}`,
         `- **Upstream Pull Request**: ${prUrl(c)}`,
         `- **Topic**: ${c.topic} (${c.shortTitle})`,
         `- **Summary**: ${c.summary}`,
@@ -24,7 +27,7 @@ export async function GET() {
         `- **Scope & Boundary**: ${c.boundary}`,
       ];
       if (c.noteSlug) {
-        lines.push(`- **Companion Technical Note**: ${SITE.url}/blog/${c.noteSlug}`);
+        lines.push(`- **Companion Technical Note**: ${site.url}/blog/${c.noteSlug}`);
       }
       return lines.join('\n');
     })
@@ -39,7 +42,7 @@ export async function GET() {
       return [
         `### ${post.title}`,
         '',
-        `- **Canonical URL**: ${SITE.url}/blog/${post.slug}`,
+        `- **Canonical URL**: ${site.url}/blog/${post.slug}`,
         `- **Published**: ${post.publishedAt}`,
         `- **Topics**: ${post.topics.join(', ')}`,
         `- **Description**: ${post.description}${diffBlock}`,
@@ -52,28 +55,28 @@ export async function GET() {
   const speakingSections = talks
     .map(
       (talk) =>
-        `### ${talk.title}\n- **Event**: ${talk.event}${talk.location !== 'TBD' ? ` (${talk.location})` : ''}\n- **Status**: ${talk.status}\n- **Summary**: ${talk.summary}`,
+        `### ${talk.title}\n- **Event**: ${talk.event}${talk.location !== 'TBD' ? ` (${talk.location})` : ''}\n- **Status**: ${talk.status}\n- **Summary**: ${talk.summary}${talk.detail ? `\n- **Details**: ${talk.detail}` : ''}${talkResourcesMarkdown(talk) ? `\n- **Resources**: ${talkResourcesMarkdown(talk)}` : ''}`,
     )
     .join('\n\n');
 
   const fullCorpus = [
-    `# ${SITE.fullName} (${SITE.handle}) — Complete Technical Corpus`,
+    `# ${site.fullName} (${site.handle}) — Complete Technical Corpus`,
     '',
-    `> ${SITE.bio}`,
+    `> ${site.bio}`,
     '',
     '## 1. Identity, Role & Name Transliteration Graph',
     '',
-    `- **Primary Display Name**: ${SITE.name}`,
-    `- **Full Name**: ${SITE.fullName}`,
-    `- **GitHub / Domain Handle**: \`${SITE.handle}\``,
-    `- **Alternate Spellings & Transliterations**: ${SITE.alternateNames.join(' · ')}`,
-    `- **Current Role**: ${SITE.jobTitle} at ${SITE.employer}`,
-    `- **Location**: ${SITE.location}`,
-    `- **Areas of Expertise**: ${SITE.knowsAbout.join(', ')}`,
-    `- **Website**: ${SITE.url}`,
-    `- **GitHub**: ${SITE.github}`,
-    `- **LinkedIn**: ${SITE.linkedin}`,
-    `- **RSS**: ${SITE.url}${SITE.rss}`,
+    `- **Primary Display Name**: ${site.name}`,
+    `- **Full Name**: ${site.fullName}`,
+    `- **GitHub / Domain Handle**: \`${site.handle}\``,
+    `- **Alternate Spellings & Transliterations**: ${site.alternateNames.join(' · ')}`,
+    `- **Current Role**: ${site.jobTitle} at ${site.employer}`,
+    `- **Location**: ${site.location}`,
+    `- **Areas of Expertise**: ${site.knowsAbout.join(', ')}`,
+    `- **Website**: ${site.url}`,
+    `- **GitHub**: ${site.github}`,
+    `- **LinkedIn**: ${site.linkedin}`,
+    `- **RSS**: ${site.url}${SITE.rss}`,
     '',
     '## 2. Open-source contributions',
     '',
@@ -88,6 +91,14 @@ export async function GET() {
     '## 4. Speaking & Conference History',
     '',
     speakingSections,
+    '',
+    '## 5. Security research',
+    '',
+    securityMarkdown(),
+    '',
+    '## 6. Community',
+    '',
+    communityMarkdown(),
     '',
   ].join('\n');
 

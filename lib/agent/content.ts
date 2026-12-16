@@ -1,4 +1,6 @@
 import type {PostDocument, Talk, WorkCase} from '../content/schema';
+import {securityResearch, communityInitiatives} from '../../content/profile';
+import {securityMarkdown, communityMarkdown} from '../profile-markdown';
 
 export type AgentSite = {
   url: string;
@@ -24,7 +26,7 @@ export type AgentCorpus = {
 };
 
 export type SearchHit = {
-  kind: 'post' | 'work' | 'talk';
+  kind: 'post' | 'work' | 'talk' | 'security' | 'community';
   slug: string;
   title: string;
   url: string;
@@ -32,7 +34,7 @@ export type SearchHit = {
   score: number;
 };
 
-const STATIC_PAGES = new Set(['/', '/blog', '/work', '/speaking', '/about']);
+const STATIC_PAGES = new Set(['/', '/blog', '/work', '/speaking', '/about', '/security', '/community']);
 
 export function canonicalPage(pathname: string): string | null {
   let path = pathname;
@@ -126,6 +128,17 @@ export function searchCorpus(corpus: AgentCorpus, query: string, limit = 8): Sea
       excerpt: talk.summary,
       score,
     });
+  }
+  if (terms.length > 0) {
+    for (const record of securityResearch) {
+      const excerpt = `${record.title} (${record.project}; ${record.role})`;
+      const score = scoreText(`${record.cve} ${record.ghsa} ${excerpt} security research`, terms);
+      if (score > 0) hits.push({kind: 'security', slug: record.cve.toLowerCase(), title: record.cve, url: absolute(corpus.site, '/security'), excerpt, score});
+    }
+    for (const initiative of communityInitiatives) {
+      const score = scoreText(`${initiative.name} ${initiative.status} ${initiative.description} community`, terms);
+      if (score > 0) hits.push({kind: 'community', slug: initiative.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: initiative.name, url: absolute(corpus.site, '/community'), excerpt: `${initiative.status}: ${initiative.description}`, score});
+    }
   }
   hits.sort((left, right) => right.score - left.score || left.title.localeCompare(right.title));
   return hits.slice(0, limit);
@@ -224,6 +237,8 @@ function homeMarkdown(corpus: AgentCorpus): string {
     lines.push(`- **${delivered.title}** — ${delivered.event} [${delivered.status}]: ${delivered.summary}`, '');
   }
   lines.push(
+    '## Security research', '', securityMarkdown(), '',
+    '## Community', '', communityMarkdown(), '',
     '## Machine-readable access',
     '',
     `- Directory: ${absolute(corpus.site, '/llms.txt')}`,
@@ -289,6 +304,8 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
     }
     return lines.join('\n');
   }
+  if (page === '/security') return ['# Security research', '', securityMarkdown(), ''].join('\n');
+  if (page === '/community') return ['# Community', '', communityMarkdown(), ''].join('\n');
   if (page === '/about') {
     return [
       `# ${corpus.site.fullName}`,
@@ -315,7 +332,7 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
       '',
       '## Community',
       '',
-      'I am developing AdoptOpenSource and have been a community organizer with Grafana & Friends Morocco since December 2026.',
+      communityMarkdown(),
       '',
       `Community: ${absolute(corpus.site, '/community')}`,
       '',

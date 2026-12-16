@@ -1,59 +1,61 @@
 import {prUrl, repositoryName} from '../../lib/contributions';
 import {SITE} from '../../lib/site';
-import {livePublishedPosts, liveTalks, liveWorkCases} from '../../lib/studio/published';
+import {communityMarkdown, securityMarkdown, talkResourcesMarkdown} from '../../lib/profile-markdown';
+import {livePublishedPosts, liveTalks, liveWorkCases, liveSiteSettings} from '../../lib/studio/published';
 
 export async function GET() {
-  const [publishedPosts, contributions, talks] = await Promise.all([
+  const [publishedPosts, contributions, talks, site] = await Promise.all([
     livePublishedPosts(),
     liveWorkCases(),
     liveTalks(),
+    liveSiteSettings(),
   ]);
 
   const contributionItems = contributions
     .map(
       (c) =>
-        `- [${repositoryName(c)} PR #${c.number}: ${c.title}](${SITE.url}/work/${c.slug}): ${c.summary} (Merged PR: ${prUrl(c)})`,
+        `- [${repositoryName(c)} PR #${c.number}: ${c.title}](${site.url}/work/${c.slug}): ${c.summary} (Merged PR: ${prUrl(c)})`,
     )
     .join('\n');
 
   const postItems = publishedPosts
     .map(
       (post) =>
-        `- [${post.title}](${SITE.url}/blog/${post.slug}) (${post.publishedAt} · ${post.topics.join(', ')}): ${post.excerpt}`,
+        `- [${post.title}](${site.url}/blog/${post.slug}) (${post.publishedAt} · ${post.topics.join(', ')}): ${post.excerpt}`,
     )
     .join('\n');
 
   const speakingItems = talks
     .map(
       (talk) =>
-        `- **${talk.title}** — ${talk.event}${talk.location !== 'TBD' ? `, ${talk.location}` : ''} [${talk.status}]: ${talk.summary}`,
+        `- **${talk.title}** — ${talk.event}${talk.location !== 'TBD' ? `, ${talk.location}` : ''} [${talk.status}]: ${talk.summary}${talkResourcesMarkdown(talk) ? ` (${talkResourcesMarkdown(talk)})` : ''}`,
     )
     .join('\n');
 
   const markdown = [
-    `# ${SITE.fullName} (${SITE.handle})`,
+    `# ${site.fullName} (${site.handle})`,
     '',
-    `> ${SITE.bio}`,
+    `> ${site.bio}`,
     '',
     '## Identity & Name Variants',
     '',
-    `- **Canonical Name**: ${SITE.fullName} (${SITE.name})`,
-    `- **Handle / Username**: \`${SITE.handle}\``,
-    `- **Known Transliterations & Search Variants**: ${SITE.alternateNames.join(', ')}`,
-    `- **Role**: ${SITE.jobTitle} at ${SITE.employer}`,
-    `- **Location**: ${SITE.location}`,
-    `- **Core Topics**: ${SITE.knowsAbout.join(', ')}`,
+    `- **Canonical Name**: ${site.fullName} (${site.name})`,
+    `- **Handle / Username**: \`${site.handle}\``,
+    `- **Known Transliterations & Search Variants**: ${site.alternateNames.join(', ')}`,
+    `- **Role**: ${site.jobTitle} at ${site.employer}`,
+    `- **Location**: ${site.location}`,
+    `- **Core Topics**: ${site.knowsAbout.join(', ')}`,
     '',
     '## Primary Pages',
     '',
-    `- [Home](${SITE.url}/): ${SITE.name} on observability, Java, the JVM, open source, and AI. Mechanism over feature lists.`,
-    `- [Open Source Casebook](${SITE.url}/work): Evidence-backed engineering records of merged pull requests in OpenTelemetry, Jackson and Jakarta REST.`,
-    `- [Technical Blog](${SITE.url}/blog): Notes on how Java, the JVM, and observability actually work.`,
-    `- [Speaking](${SITE.url}/speaking): Conference talks and proposals (${talks.map((item) => item.event).join(', ')}).`,
-    `- [Security research](${SITE.url}/security): Published CVEs and upstream advisories.`,
-    `- [Community](${SITE.url}/community): Open-source and observability initiatives in Morocco.`,
-    `- [About](${SITE.url}/about): Biography, transliteration reference, and contact links.`,
-    `- [Full LLM Context Corpus](${SITE.url}${SITE.llmsFull}): Single-file complete Markdown corpus containing full PR analyses and full-text blog notes.`,
+    `- [Home](${site.url}/): ${site.name} on observability, Java, the JVM, open source, and AI. Mechanism over feature lists.`,
+    `- [Open Source Casebook](${site.url}/work): Evidence-backed engineering records of merged pull requests in OpenTelemetry, Jackson and Jakarta REST.`,
+    `- [Technical Blog](${site.url}/blog): Notes on how Java, the JVM, and observability actually work.`,
+    `- [Speaking](${site.url}/speaking): Conference talks and proposals (${talks.map((item) => item.event).join(', ')}).`,
+    `- [Security research](${site.url}/security): Published CVEs and upstream advisories.`,
+    `- [Community](${site.url}/community): Open-source and observability initiatives in Morocco.`,
+    `- [About](${site.url}/about): Biography, transliteration reference, and contact links.`,
+    `- [Full LLM Context Corpus](${site.url}${SITE.llmsFull}): Single-file complete Markdown corpus containing full PR analyses and full-text blog notes.`,
     '',
     '## Open-source contributions',
     '',
@@ -67,21 +69,29 @@ export async function GET() {
     '',
     speakingItems,
     '',
+    '## Security research',
+    '',
+    securityMarkdown(),
+    '',
+    '## Community',
+    '',
+    communityMarkdown(),
+    '',
     '## Profiles & Feeds',
     '',
-    `- [GitHub (@${SITE.handle})](${SITE.github})`,
-    `- [LinkedIn (${SITE.fullName})](${SITE.linkedin})`,
-    `- [RSS Feed](${SITE.url}${SITE.rss})`,
+    `- [GitHub (@${site.handle})](${site.github})`,
+    `- [LinkedIn (${site.fullName})](${site.linkedin})`,
+    `- [RSS Feed](${site.url}${SITE.rss})`,
     '',
     '## Agent access',
     '',
     'Public pages need no login. Request markdown with `Accept: text/markdown`, or append `/index.md` to a page URL.',
     '',
-    `- [API catalog](${SITE.url}/.well-known/api-catalog)`,
-    `- [OpenAPI content API](${SITE.url}/openapi.json)`,
-    `- [MCP server card](${SITE.url}/.well-known/mcp/server-card.json)`,
-    `- [Agent skills](${SITE.url}/.well-known/agent-skills/index.json)`,
-    `- [auth.md](${SITE.url}/auth.md)`,
+    `- [API catalog](${site.url}/.well-known/api-catalog)`,
+    `- [OpenAPI content API](${site.url}/openapi.json)`,
+    `- [MCP server card](${site.url}/.well-known/mcp/server-card.json)`,
+    `- [Agent skills](${site.url}/.well-known/agent-skills/index.json)`,
+    `- [auth.md](${site.url}/auth.md)`,
     '',
     'Content use: search and AI input are allowed. AI training is not (`Content-Signal: ai-train=no, search=yes, ai-input=yes`).',
     '',

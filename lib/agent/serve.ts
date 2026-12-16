@@ -134,6 +134,8 @@ function workSummary(site: AgentSite, item: WorkCase) {
   return {
     slug: item.slug,
     number: item.number,
+    repository: item.repository ?? 'open-telemetry/opentelemetry-java',
+    pullRequestUrl: `https://github.com/${item.repository ?? 'open-telemetry/opentelemetry-java'}/pull/${item.number}`,
     title: item.title,
     url: `${site.url}/work/${item.slug}`,
     summary: item.summary,
@@ -149,6 +151,10 @@ function talkSummary(site: AgentSite, talk: Talk) {
     status: talk.status,
     event: talk.event,
     location: talk.location,
+    date: talk.date,
+    recordingUrl: talk.recordingUrl,
+    slidesUrl: talk.slidesUrl,
+    eventUrl: talk.eventUrl,
     summary: talk.summary,
   };
 }
