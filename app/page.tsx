@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {buildPageMetadata, buildProfilePageJsonLd, serializeJsonLd} from '../lib/seo';
+import {repositoryName} from '../lib/contributions';
 import {securityResearch} from '../content/profile';
 import {SITE, formatUtcDate} from '../lib/site';
 import {livePublishedPosts, liveSiteSettings, liveTalks, liveWorkCases} from '../lib/studio/published';
@@ -115,7 +116,7 @@ export default async function Home() {
               {contributions.slice(0, 6).map((c) => (
                 <a href={`/work/${c.slug}`} key={c.slug}>
                   <span className="pr-number">#{c.number}</span>
-                  <span>{c.shortTitle}</span>
+                  <span>{c.shortTitle}<small className="contribution-repo">{repositoryName(c)}</small></span>
                   <small>Merged</small>
                 </a>
               ))}

@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import type {BlogPost} from '../content/posts/types';
-import {type Contribution, contributions, prUrl} from './contributions';
+import {type Contribution, contributions, prUrl, repositoryName, repositoryUrl} from './contributions';
 import {deliveredTalk} from './content/load';
 import {postSearchTitle, type SiteSettings} from './content/schema';
 import {bareDocumentTitle, homeDocumentTitle, withSiteTitle} from './search-appearance';
@@ -186,9 +186,9 @@ export function buildBlogPostJsonLd(post: BlogPost, site: SiteSettings = SITE) {
         ? [
             {
               '@type': 'SoftwareSourceCode',
-              name: `OpenTelemetry Java PR #${linkedContribution.number}: ${linkedContribution.shortTitle}`,
-              url: prUrl(linkedContribution.number),
-              codeRepository: OTEL_JAVA_REPO_URL,
+              name: `${repositoryName(linkedContribution)} PR #${linkedContribution.number}: ${linkedContribution.shortTitle}`,
+              url: prUrl(linkedContribution),
+              codeRepository: repositoryUrl(linkedContribution),
               programmingLanguage: 'Java',
               author: {'@id': person},
             },
@@ -200,7 +200,7 @@ export function buildBlogPostJsonLd(post: BlogPost, site: SiteSettings = SITE) {
 
 export function buildContributionJsonLd(contribution: Contribution) {
   const caseUrl = `${SITE.url}/work/${contribution.slug}`;
-  const pullRequestUrl = prUrl(contribution.number);
+  const pullRequestUrl = prUrl(contribution);
   const topics = contribution.topic.split('·').map((t) => t.trim());
 
   return {
@@ -232,11 +232,11 @@ export function buildContributionJsonLd(contribution: Contribution) {
       {
         '@type': 'SoftwareSourceCode',
         '@id': `${caseUrl}#code`,
-        name: `open-telemetry/opentelemetry-java#${contribution.number} — ${contribution.shortTitle}`,
+        name: `${repositoryName(contribution)}#${contribution.number} — ${contribution.shortTitle}`,
         description: `${contribution.problem} ${contribution.change}`,
         url: pullRequestUrl,
         sameAs: pullRequestUrl,
-        codeRepository: OTEL_JAVA_REPO_URL,
+        codeRepository: repositoryUrl(contribution),
         programmingLanguage: {
           '@type': 'ComputerLanguage',
           name: 'Java',

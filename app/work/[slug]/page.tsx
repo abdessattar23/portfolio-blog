@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {contributions, prUrl} from '../../../lib/contributions';
+import {contributions, prUrl, repositoryName} from '../../../lib/contributions';
 import {buildContributionJsonLd, buildPageMetadata, serializeJsonLd} from '../../../lib/seo';
 import {SITE} from '../../../lib/site';
 import {liveSiteSettings, liveWorkCase} from '../../../lib/studio/published';
@@ -22,7 +22,7 @@ export async function generateMetadata({params}: CasePageProps): Promise<Metadat
     description: c.summary,
     path: `/work/${c.slug}`,
     type: 'article',
-    keywords: [c.shortTitle, ...c.topic.split(' · '), `PR #${c.number}`, 'opentelemetry-java'],
+    keywords: [c.shortTitle, ...c.topic.split(' · '), `PR #${c.number}`, repositoryName(c)],
     site,
   });
 }
@@ -40,7 +40,7 @@ export default async function CasePage({params}: CasePageProps) {
       />
       <section className="page-intro">
         <a className="back" href="/work">← All contributions</a>
-        <div className="eyebrow">OPENTELEMETRY JAVA / MERGED #{c.number}</div>
+        <div className="eyebrow">{repositoryName(c)} / MERGED #{c.number}</div>
         <h1>{c.title}<span>.</span></h1>
         <p>{c.summary}</p>
       </section>
@@ -48,8 +48,8 @@ export default async function CasePage({params}: CasePageProps) {
         <aside>
           <div className="eyebrow">SOURCE RECORD</div>
           <p>Author<br /><strong>{SITE.handle}</strong></p>
-          <p>Repository<br /><strong>opentelemetry-java</strong></p>
-          <a className="text-link" href={prUrl(c.number)}>PR #{c.number} ↗</a>
+          <p>Repository<br /><strong>{repositoryName(c)}</strong></p>
+          <a className="text-link" href={prUrl(c)}>PR #{c.number} ↗</a>
           <p className="muted">Summary based on the merged diff and public review.</p>
         </aside>
         <article className="prose">
@@ -65,7 +65,7 @@ export default async function CasePage({params}: CasePageProps) {
           </div>
           <h2>Inspect the evidence</h2>
           <p>The public pull request contains the implementation, regression tests, review discussion, and merge status.</p>
-          <a className="button" href={prUrl(c.number)}>Open the merged contribution ↗</a>
+          <a className="button" href={prUrl(c)}>Open the merged contribution ↗</a>
           {c.noteSlug && (
             <p>
               <a href={`/blog/${c.noteSlug}`}>Read the technical note →</a>

@@ -62,8 +62,8 @@ function absolute(site: AgentSite, path: string): string {
   return `${site.url}${path}`;
 }
 
-function pullRequestUrl(number: number): string {
-  return `https://github.com/open-telemetry/opentelemetry-java/pull/${number}`;
+function pullRequestUrl(work: WorkCase): string {
+  return `https://github.com/${work.repository ?? 'open-telemetry/opentelemetry-java'}/pull/${work.number}`;
 }
 
 function tokens(query: string): string[] {
@@ -166,7 +166,7 @@ function workMarkdown(corpus: AgentCorpus, item: WorkCase): string {
     `# ${item.title}`,
     '',
     `Canonical: ${absolute(corpus.site, `/work/${item.slug}`)}`,
-    `Pull request: ${pullRequestUrl(item.number)}`,
+    `Pull request: ${pullRequestUrl(item)}`,
     `Topic: ${item.topic}`,
     '',
     item.summary,
@@ -215,7 +215,7 @@ function homeMarkdown(corpus: AgentCorpus): string {
   } else {
     lines.push('No published notes yet.', '');
   }
-  lines.push('## Open source', '', 'Selected merged contributions to the OpenTelemetry Java SDK.', '');
+  lines.push('## Open source', '', 'Selected merged contributions to OpenTelemetry, Jackson and Jakarta REST.', '');
   for (const item of corpus.work) {
     lines.push(`- [#${item.number} ${item.shortTitle}](${absolute(corpus.site, `/work/${item.slug}`)}): ${item.summary}`);
   }
@@ -258,7 +258,7 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
     const lines = [
       '# Work you can inspect',
       '',
-      `Selected merged contributions to the OpenTelemetry Java SDK by ${corpus.site.fullName}. Each record connects the problem, the change, and the tests to the source.`,
+      `Selected merged contributions to OpenTelemetry, Jackson and Jakarta REST by ${corpus.site.fullName}. Each record connects the problem, the change, and the tests to the source.`,
       '',
     ];
     for (const item of corpus.work) {
@@ -293,7 +293,7 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
       '',
       '## Working in the details',
       '',
-      'I contribute to the OpenTelemetry Java SDK because that is where the mechanism is public: collection behavior, executor limits, sampler configuration, and configuration errors.',
+      'I contribute to OpenTelemetry Java, Jackson Databind and Jakarta REST, investigating defects and collaborating on upstream fixes.',
       '',
       'This site keeps the explanations close to their evidence: the code, the tests, and the review discussion.',
       '',
@@ -301,7 +301,7 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
       '',
       '## Speaking',
       '',
-      'I spoke at Devoxx Morocco 2026 about the next generation entering open source.',
+      'I have spoken at Devoxx Morocco, JCONF Peru, YouCode Nador and DevFest Kenitra.',
       '',
       `Speaking: ${absolute(corpus.site, '/speaking')}`,
       '',

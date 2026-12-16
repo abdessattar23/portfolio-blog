@@ -43,6 +43,7 @@ export type PostDocument = {
 export type WorkCase = {
   slug: string;
   number: number;
+  repository?: string;
   shortTitle: string;
   topic: string;
   title: string;
@@ -263,9 +264,12 @@ export function parseWorkCase(raw: string, file: string): WorkCase {
   const {data} = readDocument(raw, file);
   if (!isRecord(data)) fail(file, 'frontmatter must be an object');
   const noteSlug = readOptionalString(data, 'noteSlug', file);
+  const repository = readOptionalString(data, 'repository', file);
+  if (repository && !/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repository)) fail(file, 'repository must be owner/name');
   return {
     slug: readString(data, 'slug', file),
     number: readNumber(data, 'number', file),
+    ...(repository ? {repository} : {}),
     shortTitle: readString(data, 'shortTitle', file),
     topic: readString(data, 'topic', file),
     title: readString(data, 'title', file),
