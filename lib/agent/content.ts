@@ -62,8 +62,8 @@ function absolute(site: AgentSite, path: string): string {
   return `${site.url}${path}`;
 }
 
-function pullRequestUrl(number: number): string {
-  return `https://github.com/open-telemetry/opentelemetry-java/pull/${number}`;
+function pullRequestUrl(work: WorkCase): string {
+  return `https://github.com/${work.repository ?? 'open-telemetry/opentelemetry-java'}/pull/${work.number}`;
 }
 
 function tokens(query: string): string[] {
@@ -166,7 +166,7 @@ function workMarkdown(corpus: AgentCorpus, item: WorkCase): string {
     `# ${item.title}`,
     '',
     `Canonical: ${absolute(corpus.site, `/work/${item.slug}`)}`,
-    `Pull request: ${pullRequestUrl(item.number)}`,
+    `Pull request: ${pullRequestUrl(item)}`,
     `Topic: ${item.topic}`,
     '',
     item.summary,
@@ -215,7 +215,7 @@ function homeMarkdown(corpus: AgentCorpus): string {
   } else {
     lines.push('No published notes yet.', '');
   }
-  lines.push('## Open source', '', 'Selected merged contributions to the OpenTelemetry Java SDK.', '');
+  lines.push('## Open source', '', 'Selected merged contributions to OpenTelemetry, Jackson and Jakarta REST.', '');
   for (const item of corpus.work) {
     lines.push(`- [#${item.number} ${item.shortTitle}](${absolute(corpus.site, `/work/${item.slug}`)}): ${item.summary}`);
   }
@@ -258,7 +258,7 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
     const lines = [
       '# Work you can inspect',
       '',
-      `Selected merged contributions to the OpenTelemetry Java SDK by ${corpus.site.fullName}. Each record connects the problem, the change, and the tests to the source.`,
+      `Selected merged contributions to OpenTelemetry, Jackson and Jakarta REST by ${corpus.site.fullName}. Each record connects the problem, the change, and the tests to the source.`,
       '',
     ];
     for (const item of corpus.work) {
@@ -278,7 +278,11 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
     for (const talk of corpus.talks) {
       const place = talk.location === 'TBD' ? '' : `, ${talk.location}`;
       lines.push(`## ${talk.title}`, '', `${talk.status} — ${talk.event}${place}`, '', talk.summary);
+      if (talk.date) lines.push('', `Date: ${talk.date}`);
       if (talk.detail) lines.push('', talk.detail);
+      if (talk.recordingUrl) lines.push('', `Recording: ${talk.recordingUrl}`);
+      if (talk.slidesUrl) lines.push('', `Slides: ${talk.slidesUrl}`);
+      if (talk.eventUrl) lines.push('', `Event: ${talk.eventUrl}`);
       if (talk.status === 'Proposal') lines.push('', 'This is a proposal, not an accepted appearance.');
       if (talk.status === 'Upcoming') lines.push('', 'This talk is scheduled and has not been delivered yet.');
       lines.push('');
@@ -289,11 +293,15 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
     return [
       `# ${corpus.site.fullName}`,
       '',
-      `Java backend engineer at ${corpus.site.employer}, based in ${corpus.site.location}. The writing is about observability, Java, the JVM, open source, and AI: how a thing works, not the sentence about what it does.`,
+      `Software engineer at ${corpus.site.employer}, based in ${corpus.site.location}, open-source contributor and technical speaker. I investigate how software works, why it fails, and how to fix it upstream.`,
       '',
-      '## Working in the details',
+      '## Open source and security',
       '',
-      'I contribute to the OpenTelemetry Java SDK because that is where the mechanism is public: collection behavior, executor limits, sampler configuration, and configuration errors.',
+      'I contribute to OpenTelemetry Java, Jackson Databind and Jakarta REST, investigating defects and collaborating on upstream fixes.',
+      '',
+      'I reported CVE-2026-142548 and CVE-2026-150521 in Jackson Databind through responsible disclosure and contributed to the upstream fix for the latter.',
+      '',
+      `Security research: ${absolute(corpus.site, '/security')}`,
       '',
       'This site keeps the explanations close to their evidence: the code, the tests, and the review discussion.',
       '',
@@ -301,9 +309,15 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
       '',
       '## Speaking',
       '',
-      'I spoke at Devoxx Morocco 2026 about the next generation entering open source.',
+      'I have spoken at Devoxx Morocco, JCONF Peru, YouCode Nador and DevFest Kenitra.',
       '',
       `Speaking: ${absolute(corpus.site, '/speaking')}`,
+      '',
+      '## Community',
+      '',
+      'I am developing AdoptOpenSource and helping establish Grafana & Friends in Rabat.',
+      '',
+      `Community: ${absolute(corpus.site, '/community')}`,
       '',
       '## Get in touch',
       '',

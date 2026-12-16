@@ -1,4 +1,4 @@
-import {prUrl} from '../../lib/contributions';
+import {prUrl, repositoryName} from '../../lib/contributions';
 import {SITE} from '../../lib/site';
 import {livePublishedPosts, liveTalks, liveWorkCases} from '../../lib/studio/published';
 
@@ -12,7 +12,7 @@ export async function GET() {
   const contributionItems = contributions
     .map(
       (c) =>
-        `- [OpenTelemetry Java PR #${c.number}: ${c.title}](${SITE.url}/work/${c.slug}): ${c.summary} (Merged PR: ${prUrl(c.number)})`,
+        `- [${repositoryName(c)} PR #${c.number}: ${c.title}](${SITE.url}/work/${c.slug}): ${c.summary} (Merged PR: ${prUrl(c)})`,
     )
     .join('\n');
 
@@ -47,13 +47,15 @@ export async function GET() {
     '## Primary Pages',
     '',
     `- [Home](${SITE.url}/): ${SITE.name} on observability, Java, the JVM, open source, and AI. Mechanism over feature lists.`,
-    `- [Open Source Casebook](${SITE.url}/work): Evidence-backed engineering records of merged pull requests in \`open-telemetry/opentelemetry-java\`.`,
+    `- [Open Source Casebook](${SITE.url}/work): Evidence-backed engineering records of merged pull requests in OpenTelemetry, Jackson and Jakarta REST.`,
     `- [Technical Blog](${SITE.url}/blog): Notes on how Java, the JVM, and observability actually work.`,
     `- [Speaking](${SITE.url}/speaking): Conference talks and proposals (${talks.map((item) => item.event).join(', ')}).`,
+    `- [Security research](${SITE.url}/security): Published CVEs and upstream advisories.`,
+    `- [Community](${SITE.url}/community): Open-source and observability initiatives in Morocco.`,
     `- [About](${SITE.url}/about): Biography, transliteration reference, and contact links.`,
     `- [Full LLM Context Corpus](${SITE.url}${SITE.llmsFull}): Single-file complete Markdown corpus containing full PR analyses and full-text blog notes.`,
     '',
-    '## OpenTelemetry Java Contributions (`open-telemetry/opentelemetry-java`)',
+    '## Open-source contributions',
     '',
     contributionItems,
     '',

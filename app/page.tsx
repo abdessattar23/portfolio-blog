@@ -1,5 +1,7 @@
 import type {Metadata} from 'next';
 import {buildPageMetadata, buildProfilePageJsonLd, serializeJsonLd} from '../lib/seo';
+import {repositoryName} from '../lib/contributions';
+import {securityResearch} from '../content/profile';
 import {SITE, formatUtcDate} from '../lib/site';
 import {livePublishedPosts, liveSiteSettings, liveTalks, liveWorkCases} from '../lib/studio/published';
 
@@ -34,13 +36,13 @@ export default async function Home() {
       />
       <section className="hero">
         <div className="hero-copy">
-          <p className="kicker">Observability · Java · JVM</p>
+          <p className="kicker">Software engineer · Open source · Technical speaker</p>
           <h1>{site.websiteName}<span>.</span></h1>
           <p className="hero-lead">
             I want the mechanism. How it works, not the brochure for what it does.
           </p>
           <p className="hero-detail">
-            Mostly <span>observability, Java, the JVM, open source, and AI.</span>
+            I work at Sofrecom (Orange Group) and contribute to open source. I write and speak about <span>Java, observability, software security and AI.</span>
           </p>
           <div className="social-links">
             <a href={site.github} rel="me">GitHub</a>
@@ -50,7 +52,7 @@ export default async function Home() {
         <figure className="hero-art">
           <img
             src="/mohammed-figurine.png"
-            alt={`${site.fullName} (${site.handle}), writing on observability, Java, and the JVM`}
+            alt={`${site.fullName} (${site.handle}), software engineer and technical speaker`}
             width="1024"
             height="1536"
           />
@@ -59,6 +61,11 @@ export default async function Home() {
             <p>Act like the bug is already beaten. Then do the work that makes it true.</p>
           </blockquote>
         </figure>
+      </section>
+      <section className="profile-highlights" aria-label="Selected achievements">
+        <a href="/security"><strong>{securityResearch.length}</strong><span>Published CVEs</span></a>
+        <a href="/work"><strong>{contributions.length}</strong><span>Selected merged contributions</span></a>
+        <a href="/speaking"><strong>{talks.filter((talk) => talk.status === 'Delivered').length}</strong><span>Delivered talks</span></a>
       </section>
       <div className="home-grid">
         <div className="home-main">
@@ -104,17 +111,27 @@ export default async function Home() {
         <aside className="home-sidebar">
           <section aria-labelledby="oss-heading">
             <h2 id="oss-heading">Open source</h2>
-            <p className="sidebar-intro">Selected OpenTelemetry Java contributions</p>
+            <p className="sidebar-intro">Selected upstream contributions</p>
             <div className="contribution-list">
-              {contributions.map((c) => (
+              {contributions.slice(0, 6).map((c) => (
                 <a href={`/work/${c.slug}`} key={c.slug}>
                   <span className="pr-number">#{c.number}</span>
-                  <span>{c.shortTitle}</span>
+                  <span>{c.shortTitle}<small className="contribution-repo">{repositoryName(c)}</small></span>
                   <small>Merged</small>
                 </a>
               ))}
             </div>
             <a className="text-link" href="/work">All contributions →</a>
+          </section>
+          <section className="speaking-summary" aria-labelledby="security-heading">
+            <h2 id="security-heading">Security research</h2>
+            <p>Two publicly disclosed vulnerabilities in Jackson Databind, with upstream advisories and reporter credit.</p>
+            <a className="text-link" href="/security">View disclosures →</a>
+          </section>
+          <section className="speaking-summary" aria-labelledby="community-heading">
+            <h2 id="community-heading">Community</h2>
+            <p>Building pathways into open source and observability in Morocco.</p>
+            <a className="text-link" href="/community">Community initiatives →</a>
           </section>
           {featuredTalk && (
             <section className="speaking-summary" aria-labelledby="speaking-heading">

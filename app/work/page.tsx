@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {prUrl} from '../../lib/contributions';
+import {prUrl, repositoryName} from '../../lib/contributions';
 import {buildPageMetadata} from '../../lib/seo';
 import {liveSiteSettings, liveWorkCases} from '../../lib/studio/published';
 
@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await liveSiteSettings();
   return buildPageMetadata({
     title: 'Open-source work',
-    description: `Merged contributions to the OpenTelemetry Java SDK by ${site.fullName} (${site.handle}): problem analysis, diffs, and regression tests.`,
+    description: `Merged contributions to OpenTelemetry, Jackson and Jakarta REST by ${site.fullName} (${site.handle}): problem analysis, diffs, and regression tests.`,
     path: '/work',
     site,
   });
@@ -23,7 +23,7 @@ export default async function Work() {
         <div className="eyebrow">THE CASEBOOK / OPEN SOURCE</div>
         <h1>Work you can inspect<span>.</span></h1>
         <p>
-          Selected merged contributions to the OpenTelemetry Java SDK. Each record connects the problem, the change, and the tests to the source.
+          Selected merged contributions to OpenTelemetry, Jackson and Jakarta REST. Each record connects the problem, the change, and the tests to the source.
         </p>
       </section>
       <section className="case-list">
@@ -34,14 +34,14 @@ export default async function Work() {
               <span>MERGED<br />#{c.number}</span>
             </div>
             <div>
-              <div className="eyebrow">{c.topic}</div>
+              <div className="eyebrow">{repositoryName(c)} · {c.topic}</div>
               <h2>
                 <a href={`/work/${c.slug}`}>{c.title} ↗</a>
               </h2>
               <p>{c.summary}</p>
               <div className="inline-links">
                 <a href={`/work/${c.slug}`}>Read the case</a>
-                <a href={prUrl(c.number)}>View pull request ↗</a>
+                <a href={prUrl(c)}>View pull request ↗</a>
               </div>
             </div>
           </article>

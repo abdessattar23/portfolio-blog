@@ -7,7 +7,9 @@ const links = [
   {href: '/', label: 'Home'},
   {href: '/blog', label: 'Blog'},
   {href: '/work', label: 'Open source'},
-  {href: '/speaking', label: 'Talks'},
+  {href: '/security', label: 'Security'},
+  {href: '/speaking', label: 'Speaking'},
+  {href: '/community', label: 'Community'},
   {href: '/about', label: 'About'},
 ];
 

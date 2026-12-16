@@ -1,6 +1,7 @@
 ---
 slug: debugging-the-bugs-inside-your-java-dependencies
 status: Delivered
+date: '2026-11-28'
 event: JCONF Perú 2026
 location: Lima, Peru (remote)
 title: Debugging the Bugs Inside Your Java Dependencies

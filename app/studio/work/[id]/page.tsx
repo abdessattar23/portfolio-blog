@@ -4,7 +4,7 @@ import {RecordEditor} from '../../record-editor';
 
 export const dynamic = 'force-dynamic';
 
-const FIELDS = ['title', 'shortTitle', 'number', 'topic', 'summary', 'problem', 'change', 'verification', 'boundary', 'noteSlug'];
+const FIELDS = ['title', 'shortTitle', 'number', 'repository', 'topic', 'summary', 'problem', 'change', 'verification', 'boundary', 'noteSlug'];
 
 export default async function WorkDraftPage({params}: {params: Promise<{id: string}>}) {
   const {id} = await params;
