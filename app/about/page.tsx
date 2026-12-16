@@ -65,7 +65,7 @@ export default async function About() {
 
           <section aria-labelledby="community-heading">
             <h2 id="community-heading">Community</h2>
-            <p>I am developing AdoptOpenSource and helping establish Grafana &amp; Friends Morocco. I want to make it easier for developers in Morocco to participate in open source and learn from each other.</p>
+            <p>I am developing AdoptOpenSource and have been a community organizer with Grafana &amp; Friends Morocco since December 2026. I want to make it easier for developers in Morocco to participate in open source and learn from each other.</p>
             <a className="text-link" href="/community">Community initiatives ↗</a>
           </section>
 

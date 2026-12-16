@@ -5,6 +5,6 @@ export const securityResearch = [
 
 export const communityInitiatives = [
   {name: 'AdoptOpenSource', status: 'In development', description: 'A Morocco-first initiative to help developers move from using open-source software to participating in global projects. The first meetup is being planned.'},
-  {name: 'Grafana & Friends Morocco', status: 'Organizer onboarding', description: 'Working with the Grafana community team to build a community across Morocco for observability, monitoring and open-source conversations. The first event is not yet confirmed.'},
+  {name: 'Grafana & Friends Morocco', status: 'Community Organizer · Since December 2026', description: 'Organizing Grafana & Friends meetups to grow the observability and monitoring community in Morocco. The first meetup is in preparation.'},
   {name: 'Moroccan Tech Mafia', status: 'Community moderator', description: 'Supporting a Moroccan technology community and its developer conversations.'},
 ] as const;
