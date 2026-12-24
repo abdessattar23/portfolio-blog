@@ -36,13 +36,13 @@ export default async function Home() {
       />
       <section className="hero">
         <div className="hero-copy">
-          <p className="kicker">Software engineer · Open source · Technical speaker</p>
+          <p className="kicker">Java developer · Open source · Technical speaker</p>
           <h1>{site.websiteName}<span>.</span></h1>
           <p className="hero-lead">
             I want the mechanism. How it works, not the brochure for what it does.
           </p>
           <p className="hero-detail">
-            I work at Sofrecom (Orange Group) and contribute to open source. I write and speak about <span>Java, observability, software security and AI.</span>
+            I contribute to OpenTelemetry Java. I write and speak about <span>Java, observability, software security and AI.</span>
           </p>
           <div className="social-links">
             <a href={site.github} rel="me">GitHub</a>
@@ -52,7 +52,7 @@ export default async function Home() {
         <figure className="hero-art">
           <img
             src="/mohammed-figurine.png"
-            alt={`${site.fullName} (${site.handle}), software engineer and technical speaker`}
+            alt={`${site.fullName} (${site.handle}), Java developer and technical speaker`}
             width="1024"
             height="1536"
           />
