@@ -128,6 +128,14 @@ export default async function Speaking() {
         );
       })}
 
+      <section className="proposal" id="speaker-bio">
+        <div className="eyebrow">For event programs</div>
+        <h2>Speaker bio</h2>
+        <p>Mohammed Abdessetar Elyagoubi is a Java developer based in Rabat, Morocco. He contributes to OpenTelemetry Java and speaks about observability, open source and debugging Java dependencies.</p>
+        <p>I speak in a personal capacity. You can mention my employer in the bio. Please leave company logos off event materials unless you have permission from the brand owner.</p>
+        <a className="text-link" href="/disclaimer">Speaking and affiliations ↗</a>
+      </section>
+
       <section className="speaking-close" id="invite">
         <div className="eyebrow">For organizers</div>
         <h2>Invite me<span>.</span></h2>

@@ -29,10 +29,11 @@ export default async function About() {
       <header className="about-intro">
         <p className="eyebrow">About / {site.location}</p>
         <h1>{site.fullName}<span>.</span></h1>
-        <p className="about-role">Software engineer, open-source contributor and technical speaker.</p>
+        <p className="about-role">Java developer, open-source contributor and technical speaker.</p>
         <p className="about-lead">
           I work at {site.employer} in Rabat. Outside my day-to-day engineering work, I investigate how software works, why it fails, and how to fix it upstream.
         </p>
+        <p className="muted">I write and speak for myself. <a className="text-link" href="/disclaimer">More about my affiliations</a></p>
         <div className="about-actions">
           <a className="button" href={`mailto:${email}`}>Get in touch</a>
           <a className="text-link" href="/speaking#invite">Invite me to speak ↗</a>
@@ -80,7 +81,7 @@ export default async function About() {
           <section>
             <h2 className="eyebrow">At a glance</h2>
             <dl>
-              <div><dt>Role</dt><dd>Software engineer</dd></div>
+              <div><dt>Role</dt><dd>Java developer</dd></div>
               <div><dt>Employer</dt><dd>{site.employer}</dd></div>
               <div><dt>Based in</dt><dd>{site.location}</dd></div>
               <div><dt>Focus</dt><dd>Java, observability, security, open source</dd></div>

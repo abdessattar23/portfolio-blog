@@ -69,6 +69,7 @@ export default async function Layout({children}: Readonly<{children: React.React
             <div className="footer-links">
               <a href={site.github} rel="me">GitHub</a>
               <a href={site.linkedin} rel="me">LinkedIn</a>
+              <a href="/disclaimer">Disclaimer</a>
               <a href={SITE.rss}>RSS</a>
               <a href={SITE.llms}>llms.txt</a>
             </div>

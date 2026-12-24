@@ -310,7 +310,7 @@ export function pageMarkdown(corpus: AgentCorpus, pathname: string): string | nu
     return [
       `# ${corpus.site.fullName}`,
       '',
-      `Software engineer at ${corpus.site.employer}, based in ${corpus.site.location}, open-source contributor and technical speaker. I investigate how software works, why it fails, and how to fix it upstream.`,
+      `Java developer at ${corpus.site.employer}, based in ${corpus.site.location}, open-source contributor and technical speaker. I investigate how software works, why it fails, and how to fix it upstream.`,
       '',
       '## Open source and security',
       '',

@@ -59,6 +59,7 @@ export default async function BlogPostPage({params}: BlogPostPageProps) {
       <PostTemplate post={post}>
         <MarkdownView markdown={post.body} title={post.title} artifacts={artifacts} />
       </PostTemplate>
+      <p className="muted">The views in this article are my own. <a className="text-link" href="/disclaimer">Disclaimer</a></p>
     </>
   );
 }
